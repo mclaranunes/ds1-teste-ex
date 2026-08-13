@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template, request
 
 # intancia do servidor do flask
 app = Flask (__name__)
@@ -6,17 +6,19 @@ app = Flask (__name__)
 # Rota 1: Página Inicial 
 @app.route('/')
 def home():
-   return  "<h1> Servidor Flask Rodando!</h1>" "<h1>Bem-vindo ao meu servidor Flask!</h1>"
+   return  render_template("index.html")
 
-# Rota 2 Sobre aplicação
-@app.route('/sobre')
-def sobre():
-   return "<h1> Sobre a aplicação</h1>" "<p> Esta é uma aplicação Flask.</p>"
+# Rota 2: Exibição da tela de cadastro método (GET)
+@app.route('/cadastro')
+def pagina_cadastro():
+   return render_template("cadastro.html")
 
-# Rota 3 status de aplicação
-@app.route('/status')
-def status():
-    return "<h1>Status da Aplicação</h1>" "<p> Servidor Flask está rodando corretamente.</p>"
+# Rota 3: Processamento dos dados Método (POST)
+@app.route('/salvar', methods=["POST"])
+def salvar_cadastro():
+   nome_digitado = request.form.get("campo_nome")
+   info_digitado = request.form.get("campo_info")
 
+   return render_template("resultado.html", nome=nome_digitado, info=info_digitado)
 if __name__ == '__main__':
    app.run(debug=True)

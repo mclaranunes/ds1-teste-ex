@@ -1,0 +1,15 @@
+#Pastas de caches e compilção Python
+__pycache__
+*.py[cod]
+*$py.class
+
+#Ambientes virtuais
+venv/
+env/
+ENV/
+
+#Configurações de editor VS Code
+.vscode/
+
+#Arquivos de variáveis de ambiente
+.env
